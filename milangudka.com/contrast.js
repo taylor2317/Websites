@@ -1,31 +1,35 @@
-const contrastStorageKey = 'highContrastEnabled';
+﻿document.addEventListener('DOMContentLoaded', () => {
+    const savedContrastSetting = localStorage.getItem('highContrastEnabled') === 'true';
+    if (savedContrastSetting) {
+        enableHighContrast();
+    } else {
+        disableHighContrast();
+    }
+});
 
-function setHighContrast(enabled) {
-    document.documentElement.classList.toggle('high-contrast', enabled);
-    document.querySelectorAll('.fa-droplet-slash').forEach(toggle => {
-        toggle.setAttribute('aria-pressed', String(enabled));
-        toggle.setAttribute('title', enabled ? 'Disable high-contrast mode' : 'Enable high-contrast mode');
-    });
-    localStorage.setItem(contrastStorageKey, String(enabled));
+function menu() {
+    const menuList = document.querySelector('.menuList');
+    if (!menuList) return;
+    menuList.classList.toggle('open');
+}
+
+function enableHighContrast() {
+    document.body.classList.add('high-contrast');
+    document.body.setAttribute('data-contrast', 'on');
+    localStorage.setItem('highContrastEnabled', 'true');
+}
+
+function disableHighContrast() {
+    document.body.classList.remove('high-contrast');
+    document.body.setAttribute('data-contrast', 'off');
+    localStorage.setItem('highContrastEnabled', 'false');
 }
 
 function toggleHighContrast() {
-    setHighContrast(!document.documentElement.classList.contains('high-contrast'));
+    const isEnabled = document.body.classList.toggle('high-contrast');
+    if (isEnabled) {
+        enableHighContrast();
+    } else {
+        disableHighContrast();
+    }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    setHighContrast(localStorage.getItem(contrastStorageKey) === 'true');
-
-    document.querySelectorAll('.fa-droplet-slash').forEach(toggle => {
-        toggle.setAttribute('role', 'button');
-        toggle.setAttribute('tabindex', '0');
-        toggle.setAttribute('aria-label', 'Toggle high-contrast mode');
-
-        toggle.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                toggleHighContrast();
-            }
-        });
-    });
-});
