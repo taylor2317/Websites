@@ -1,68 +1,187 @@
-<!DOCTYPE "html">
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2532383532152118"
-     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2532383532152118" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milan Gudka</title>
+    <meta name="description" content="Milan Gudka personal portfolio and digital work">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Display&display=swap" rel="stylesheet">
-    <title>Milan Gudka</title>
-    <meta name="description" content="Milan Gudka Personal Portfolio">
     <link rel="icon" href="/Resources/Logo.svg">
 </head>
 <body>
-    <div class="header">
-        <h1><a href="home.html">Milan Gudka</a></h1>
-        <div class="nav">
-            <a href="home.html">Home</a>
+    <header class="header">
+        <a class="brand" href="home.html">Milan Gudka</a>
+        <nav class="nav" aria-label="Main navigation">
+            <a class="active" href="home.html">Home</a>
             <a href="about.html">About</a>
-            <a href="cv.html">Curriculum Vitae</a>
+            <a href="cv.html">CV</a>
             <a href="portfolio.html">Portfolio</a>
-            <a href="contact.html">Contact Me</a>
-        </div>
-        <div class="menuButton" onclick="menu()">
-            <hr>
-            <hr>
-            <hr>
-        </div>
-    </div>
-    <div class="menuList">
-        <a href="home.html">Home</a><br>
-        <a href="about.html">About</a><br>
-        <a href="cv.html">Curriculum Vitae</a><br>
-        <a href="portfolio.html">Portfolio</a><br>
-        <a href="contact.html">Contact Me</a><br>
-    </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="menuButton" aria-label="Open menu" onclick="menu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
 
-    <div class="contForm">
-        <h1>Contact Form</h1>
-        <h4 style="user-select: none">Please Note: <req>*</req> indicates a required field.</h4>
-        <form name="contact" method="POST" data-netlify="true" action="submit.html">
-            <p><label>Full Name <req>*</req> : <input type="text" required name="name" /></label></p>
-            <p><label>Email <req>*</req> : <input type="email" required name="email" /></label></p>
-            <p><label>Subject <req>*</req> : <input type="text" name="subject" required name="subject" /></label></p>
-            <p><label>Message <req>*</req> : <textarea style="height:100px; width: 200px;" required name="message"></textarea></label></p>
-            <p><button type="submit">Send</button></p>
-        </form>
+    <nav class="mobileMenu" aria-label="Mobile navigation">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="cv.html">CV</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 
-        <h4>If you experience any difficulties, please email <a href="mailto:mgudka2317@hotmail.com">mgudka2317@hotmail.com</a>.</h4>
-    </div>
+    <main class="pageShell">
+        <section class="panel hero">
+            <div class="heroGrid">
+                <article class="heroCopy">
+                    <p class="eyebrow">Developer • Designer • Tutor</p>
+                    <h1>Build what people actually want to use.</h1>
+                    <p>Digital products, interfaces, and learning experiences that feel clear, modern, and genuinely useful from the first interaction.</p>
+                    <div class="ctaRow">
+                        <a class="primaryButton" href="portfolio.html">View portfolio</a>
+                        <a class="secondaryButton" href="contact.html">Hire me</a>
+                    </div>
+                    <ul class="tagList">
+                        <li>Web dev</li>
+                        <li>UI design</li>
+                        <li>Tutoring</li>
+                    </ul>
+                </article>
 
-    <div class="footer">
-        <h1><a href="home.html">Milan Gudka</a></h1>
-        <p><a href="mailto:mgudka2317@hotmail.com">mgudka2317@hotmail.com</a></p><br>
-        <div class="socials">
-            <a href="https://linkedin.com/in/mgudka2317/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/taylor2317" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <aside class="heroMeta" aria-label="Profile overview">
+                    <div class="signalOrb" aria-hidden="true"></div>
+                    <div class="signalHeader">
+                        <span class="signalLabel">Signal</span>
+                        <span class="signalStatus">Live</span>
+                    </div>
+                    <ul class="metaList">
+                        <li>
+                            <span>Now</span>
+                            <strong>Computer Science Student</strong>
+                        </li>
+                        <li>
+                            <span>Focus</span>
+                            <strong>Product &amp; interface design</strong>
+                        </li>
+                        <li>
+                            <span>Stack</span>
+                            <strong>HTML, CSS, JavaScript</strong>
+                        </li>
+                        <li>
+                            <span>Mode</span>
+                            <strong>Remote-friendly</strong>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="panel">
+            <header class="sectionHeader">
+                <p class="eyebrow">What I do</p>
+                <h2>Clear systems, thoughtful execution, and practical design.</h2>
+            </header>
+
+            <ul class="cardList">
+                <li class="card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Web development</h3>
+                    <p>Responsive builds with stronger structure, cleaner UX, and faster understanding.</p>
+                </li>
+                <li class="card">
+                    <i class="fa-solid fa-palette"></i>
+                    <h3>Design direction</h3>
+                    <p>Interfaces built to feel premium without becoming cluttered or confusing.</p>
+                </li>
+                <li class="card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Learning support</h3>
+                    <p>Practical tutoring that turns technical ideas into confident, usable skills.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <header class="sectionHeader">
+                <p class="eyebrow">Selected work</p>
+                <h2>Projects shaped for real use.</h2>
+            </header>
+
+            <ul class="projectList">
+                <li class="projectCard featured">
+                    <div class="chipRow">
+                        <span>Game</span>
+                        <span>Browser</span>
+                    </div>
+                    <h3>What in the Word?</h3>
+                    <p>A simple, readable word game built for quick play and consistent interaction.</p>
+                </li>
+                <li class="projectCard">
+                    <div class="chipRow">
+                        <span>Utility</span>
+                    </div>
+                    <h3>Links page</h3>
+                    <p>Minimal, polished navigation for identity, contact, and social presence.</p>
+                </li>
+                <li class="projectCard">
+                    <div class="chipRow">
+                        <span>Dashboard</span>
+                    </div>
+                    <h3>Dashboard concept</h3>
+                    <p>Display-first UI designed for overview, scanning, and quick interpretation.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <div class="twoColumn">
+                <article class="storyCard">
+                    <p class="eyebrow">Principles</p>
+                    <h2>Work that balances clarity, craft, and usefulness.</h2>
+                    <p>I like building interfaces that feel modern and intentional rather than decorative for the sake of it. The goal is always the same: make the experience easier to understand and easier to trust.</p>
+                </article>
+
+                <ul class="valueGrid">
+                    <li class="valueCard">
+                        <strong>Design-first</strong>
+                        <p>Structure and hierarchy come before decoration.</p>
+                    </li>
+                    <li class="valueCard">
+                        <strong>Practical</strong>
+                        <p>It needs to work cleanly, not just look good in theory.</p>
+                    </li>
+                    <li class="valueCard">
+                        <strong>Learning-led</strong>
+                        <p>Every build sharpens how I approach the next one.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="siteFooter">
+        <div class="footerRow">
+            <div>
+                <a class="brand" href="home.html">Milan Gudka</a>
+                <p><a href="mailto:mgudka2317@hotmail.com">mgudka2317@hotmail.com</a></p>
+                <div class="footerSocial">
+                    <a href="https://linkedin.com/in/mgudka2317/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/taylor2317" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <i class="fa-solid fa-droplet-slash highContrastToggle" onclick="toggleHighContrast()" aria-label="Toggle high contrast"></i>
         </div>
-        <i class="fa-solid fa-droplet-slash" title="Toggle High-Contrast Mode" onclick="toggleHighContrast()"></i>
-    </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script src="contrast.js"></script>
+    <script src="https://kit.fontawesome.com/7e891fcb86.js" crossorigin="anonymous"></script>
 </body>
 </html>
-
-<script src="scripts.js"></script>
-<script src="contrast.js"></script>
-<script src="https://kit.fontawesome.com/7e891fcb86.js" crossorigin="anonymous"></script>

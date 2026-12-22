@@ -1,70 +1,90 @@
-<!DOCTYPE "html">
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2532383532152118"
-     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2532383532152118" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milan Gudka</title>
+    <meta name="description" content="Template portfolio website project">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Display&display=swap" rel="stylesheet">
-    <title>Milan Gudka</title>
-    <meta name="description" content="Milan Gudka Personal Portfolio">
     <link rel="icon" href="/Resources/Logo.svg">
 </head>
 <body>
-    <div class="header">
-        <h1><a href="home.html">Milan Gudka</a></h1>
-        <div class="nav">
+    <header class="header">
+        <a class="brand" href="home.html">Milan Gudka</a>
+        <nav class="nav" aria-label="Main navigation">
             <a href="home.html">Home</a>
             <a href="about.html">About</a>
-            <a href="cv.html">Curriculum Vitae</a>
+            <a href="cv.html">CV</a>
             <a href="portfolio.html">Portfolio</a>
-            <a href="contact.html">Contact Me</a>
-        </div>
-        <div class="menuButton" onclick="menu()">
-            <hr>
-            <hr>
-            <hr>
-        </div>
-    </div>
-    <div class="menuList">
-        <a href="home.html">Home</a><br>
-        <a href="about.html">About</a><br>
-        <a href="cv.html">Curriculum Vitae</a><br>
-        <a href="portfolio.html">Portfolio</a><br>
-        <a href="contact.html">Contact Me</a><br>
-    </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="menuButton" aria-label="Open menu" onclick="menu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
 
-    <div class="project">
-        <h1>UK Local Elections Tracker</h1>
-        <h4>May 2026</h4>
-        <h2><a href="https://elections.milangudka.com" target="_blank"><i class="fa-solid fa-link"></i></a></h2>
-        <h3>Local Elections Results Tracker</h3>
-        <div class="projCols">
-            <div class="projText">
-                During the 2026 UK Local Elections, I received many complaints from friends and family that result tracking websites were too confusing to understand, with all sorts of information scattered across the pages. In order to fix this issue, I created a tracker website to allow users to easily view the results of the elections in a clear and concise manner, in a site that strives to simplify the user experience and minisise information as much as possible. This project involved using web scraping techniques to gather data from credible sources. I then used this data to create a user-friendly interface that allowed users to easily navigate through the results and view them in a visually appealing way. The website also included features such as recent changes to enhance the user experience. Overall, this project was a great opportunity for me to apply my web development skills and create a useful tool for those interested in following the UK Local Elections.                
-            </div>
-            <div class="projImg">
-                <img src="Resources/Elections Website.png" alt="Elections Website in use with live results">
-                <p>Elections Website in use with live results</p>
-            </div>
-        </div>
-    </div>
+    <nav class="mobileMenu" aria-label="Mobile navigation">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="cv.html">CV</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 
-    <div class="footer">
-        <h1><a href="home.html">Milan Gudka</a></h1>
-        <p><a href="mailto:mgudka2317@hotmail.com">mgudka2317@hotmail.com</a></p><br>
-        <div class="socials">
-            <a href="https://linkedin.com/in/mgudka2317/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/taylor2317" target="_blank"><i class="fa-brands fa-github"></i></a>
+    <main class="pageShell">
+        <article class="panel">
+            <p class="eyebrow">University project</p>
+            <header class="sectionHeader">
+                <h1>Template portfolio website</h1>
+                <a class="inlineButton" href="https://users.susx.ac.uk/~tg368/IM/home" target="_blank">Open project</a>
+            </header>
+
+            <ul class="tagList">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Multimedia</li>
+            </ul>
+
+            <p style="margin-top: 1rem; color: var(--muted);">September 2025 - December 2025</p>
+
+            <section style="margin-top: 1.5rem;">
+                <h2 style="margin-bottom: 0.8rem;">Introduction to Multimedia</h2>
+                <p style="color: var(--muted);">As part of my Introduction to Multimedia course, I created a template portfolio website built around responsive layout, usability, and interactive enhancements. The project required a strong structure, visual consistency, and enough functionality to feel complete while remaining lightweight and easy to navigate.</p>
+            </section>
+
+            <ul class="timeline" style="margin-top: 1.4rem;">
+                <li><p>Home page with a clear identity and strong introductory emphasis.</p></li>
+                <li><p>Video content integrated with accessible browser behaviour.</p></li>
+                <li><p>Hobbies and activity sections supported by explanatory content.</p></li>
+                <li><p>Portfolio structure designed around clear module-based navigation.</p></li>
+                <li><p>JavaScript enhancements for motion and usability.</p></li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="siteFooter">
+        <div class="footerRow">
+            <div>
+                <a class="brand" href="home.html">Milan Gudka</a>
+                <p><a href="mailto:mgudka2317@hotmail.com">mgudka2317@hotmail.com</a></p>
+                <div class="footerSocial">
+                    <a href="https://linkedin.com/in/mgudka2317/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/taylor2317" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <i class="fa-solid fa-droplet-slash highContrastToggle" onclick="toggleHighContrast()" aria-label="Toggle high contrast"></i>
         </div>
-        <i class="fa-solid fa-droplet-slash" title="Toggle High-Contrast Mode" onclick="toggleHighContrast()"></i>
-    </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script src="contrast.js"></script>
+    <script src="https://kit.fontawesome.com/7e891fcb86.js" crossorigin="anonymous"></script>
 </body>
 </html>
-
-<script src="scripts.js"></script>
-<script src="contrast.js"></script>
-<script src="https://kit.fontawesome.com/7e891fcb86.js" crossorigin="anonymous"></script>
