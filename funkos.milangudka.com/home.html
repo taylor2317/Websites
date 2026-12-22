@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#111214">
+    <meta name="theme-color" content="#080b12">
     <meta name="description" content="Milan Gudka's Funko Pop collection">
     <title>Milan Gudka — Funko Collection</title>
     <link rel="icon" href="https://milangudka.com/Resources/Logo.svg">
@@ -11,12 +11,84 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <main class="collection" aria-label="Funko collection">
-    </main>
+    <header class="topbar">
+        <div class="topbar__brand">
+            <h1>Funko Collection</h1>
+        </div>
+        <div class="topbar__tools">
+            <p class="collection-status" aria-live="polite"></p>
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="filters-panel"
+                aria-label="Open collection menu"
+            >Menu</button>
+        </div>
+    </header>
+    <button class="menu-scrim" type="button" aria-label="Close collection menu" hidden></button>
+    <div class="collection-layout">
+        <aside class="filters" id="filters-panel" aria-labelledby="filters-title" hidden>
+            <div class="filters__header">
+                <h2 id="filters-title">Explore collection</h2>
+                <button class="filters__clear" id="clear-filters" type="button" disabled>Clear filters</button>
+            </div>
+            <div class="filters__content" id="filters-content">
+                <label class="filters__label" for="collection-search">Search</label>
+                <div class="filters__search-field">
+                    <input
+                        class="filters__search"
+                        id="collection-search"
+                        type="search"
+                        placeholder="Name, number, or series"
+                        autocomplete="off"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="collection-suggestions"
+                    >
+                    <div class="filters__suggestions" id="collection-suggestions" role="listbox" aria-label="Funko suggestions" hidden></div>
+                </div>
+
+                <label class="filters__label" for="collection-sort">Sort by</label>
+                <select class="filters__select" id="collection-sort">
+                    <option value="number-asc">Number — ascending</option>
+                    <option value="number-desc">Number — descending</option>
+                    <option value="releaseDate-asc">Release date — ascending</option>
+                    <option value="releaseDate-desc" selected>Release date — descending</option>
+                    <option value="set-asc">Series / film — ascending</option>
+                    <option value="set-desc">Series / film — descending</option>
+                    <option value="name-asc">Funko name — ascending</option>
+                    <option value="name-desc">Funko name — descending</option>
+                </select>
+
+                <fieldset class="filters__group">
+                    <legend>Series / TV show</legend>
+                    <div class="filters__options" id="series-options"></div>
+                </fieldset>
+
+                <fieldset class="filters__group">
+                    <legend>Funko type</legend>
+                    <div class="filters__options" id="type-options"></div>
+                    <p class="filters__note" id="type-note">Type filters will appear when type details are added.</p>
+                </fieldset>
+            </div>
+        </aside>
+        <main class="collection-area">
+            <div class="collection" aria-label="Funko collection"></div>
+        </main>
+    </div>
     <dialog class="details" aria-labelledby="details-title">
         <div class="details__header">
             <h2 id="details-title">Funko Details</h2>
-            <button class="details__close" type="button" aria-label="Close details">&times;</button>
+            <div class="details__actions">
+                <div class="details__navigation" aria-label="Browse Funkos" hidden>
+                    <button class="details__previous" type="button" aria-label="Previous Funko" title="Previous Funko">&larr;</button>
+                    <button class="details__next" type="button" aria-label="Next Funko" title="Next Funko">&rarr;</button>
+                </div>
+                <button class="details__close" type="button" aria-label="Close details">&times;</button>
+            </div>
         </div>
         <img class="details__image" alt="" hidden>
         <dl class="details__list">
@@ -31,6 +103,10 @@
             <div>
                 <dt>Set</dt>
                 <dd data-detail="set">N/A</dd>
+            </div>
+            <div>
+                <dt>Type</dt>
+                <dd data-detail="type">N/A</dd>
             </div>
         </dl>
     </dialog>
