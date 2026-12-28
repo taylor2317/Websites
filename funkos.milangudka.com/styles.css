@@ -12,6 +12,12 @@ body {
     font-family: system-ui, sans-serif;
 }
 
+html:has(dialog[open]),
+body:has(dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 .topbar {
     position: sticky;
     z-index: 40;
@@ -452,7 +458,8 @@ body {
     }
 }
 
-.details {
+.details,
+.welcome {
     width: min(24rem, calc(100vw - 2rem));
     padding: 1.5rem;
     border: 1px solid rgba(91, 143, 226, 0.42);
@@ -465,10 +472,218 @@ body {
     box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.65), inset 0 1px rgba(255, 255, 255, 0.05);
 }
 
-.details::backdrop {
+.details::backdrop,
+.welcome::backdrop {
     background: rgba(3, 6, 12, 0.78);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
+}
+
+.welcome {
+    position: relative;
+    width: min(96vw, 80rem);
+    height: min(94vh, 56rem);
+    max-width: none;
+    max-height: 94vh;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    overflow: hidden;
+    border-color: rgba(91, 143, 226, 0.5);
+    border-radius: 1.25rem;
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(187, 39, 70, 0.24), transparent 18rem),
+        radial-gradient(ellipse at 0 100%, rgba(38, 100, 188, 0.24), transparent 20rem),
+        linear-gradient(155deg, #121c2c 0%, #0c111b 58%, #10121e 100%);
+    box-shadow: 0 1.75rem 5rem rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.welcome[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(1rem, 3vh, 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.welcome::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff465f 25%, #438eff 75%, transparent);
+    content: "";
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.welcome__topbar,
+.welcome__content,
+.welcome__footer {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+}
+
+.welcome__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.welcome__eyebrow,
+.welcome__disclaimer-label {
+    margin: 0;
+    color: #9dc5ff;
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.welcome__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.8fr);
+    align-items: stretch;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    margin-block: 0;
+}
+
+.welcome__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid rgba(105, 145, 202, 0.24);
+    border-radius: 1.2rem;
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(67, 142, 255, 0.12), transparent 25rem),
+        linear-gradient(145deg, rgba(18, 30, 48, 0.88), rgba(11, 17, 28, 0.58));
+}
+
+.welcome__intro h2 {
+    margin: 0.8rem 0 0;
+    color: #f4f8ff;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+.welcome__message {
+    width: 100%;
+    max-width: 56rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(129, 158, 199, 0.2);
+    color: #d3deef;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.75;
+}
+
+.welcome__message strong {
+    color: #fff;
+}
+
+.welcome__disclaimer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid rgba(105, 145, 202, 0.2);
+    border-left: 2px solid rgba(255, 70, 95, 0.72);
+    border-radius: 1rem;
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(187, 39, 70, 0.16), transparent 16rem),
+        rgba(15, 24, 40, 0.72);
+}
+
+.welcome__disclaimer-label {
+    color: #ff9aa9;
+}
+
+.welcome__disclaimer > p:last-child {
+    margin: 0;
+    color: #aebdd2;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
+}
+
+.welcome__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.welcome__continue {
+    display: inline-flex;
+    min-height: 3.2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.35rem;
+    border: 1px solid rgba(136, 177, 245, 0.45);
+    border-radius: 0.8rem;
+    background: linear-gradient(110deg, #a9284b, #315ca4);
+    box-shadow: 0 0.7rem 2rem rgba(23, 58, 112, 0.28);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.welcome__continue:hover,
+.welcome__continue:focus-visible {
+    filter: brightness(1.12);
+    box-shadow: 0 0.9rem 2.4rem rgba(45, 93, 170, 0.38);
+    outline: 2px solid rgba(157, 197, 255, 0.7);
+    outline-offset: 3px;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+    .welcome[open] {
+        gap: 1rem;
+    }
+
+    .welcome__content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .welcome__intro {
+        padding: 1rem;
+    }
+
+    .welcome__intro h2 {
+        font-size: clamp(2.3rem, 11vw, 3.5rem);
+    }
+
+    .welcome__message {
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+
+    .welcome__disclaimer {
+        gap: 0.4rem;
+        padding: 0.85rem 0.95rem;
+    }
+
+    .welcome__disclaimer > p:last-child {
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+
+    .welcome__footer {
+        justify-content: stretch;
+        padding-top: 0.75rem;
+    }
+
+    .welcome__continue {
+        width: 100%;
+    }
 }
 
 .details__header {
@@ -558,6 +773,36 @@ body {
 
 .details__list dd {
     margin: 0;
+}
+
+.details__filter {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline dotted rgba(157, 197, 255, 0.65);
+    text-underline-offset: 0.2em;
+}
+
+.details__filter:hover,
+.details__filter:focus-visible {
+    color: #9dc5ff;
+}
+
+.details__filter:focus-visible {
+    border-radius: 0.15rem;
+    outline: 2px solid rgba(157, 197, 255, 0.75);
+    outline-offset: 3px;
+    text-decoration-style: solid;
+}
+
+.details__filter:disabled {
+    cursor: default;
+    opacity: 0.7;
+    text-decoration: none;
 }
 
 @media (max-width: 640px) {

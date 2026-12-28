@@ -79,6 +79,26 @@
             <div class="collection" aria-label="Funko collection"></div>
         </main>
     </div>
+    <dialog class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome__topbar">
+            <p class="welcome__eyebrow">Funko POP! Collection</p>
+            <button class="details__close welcome__close" type="button" aria-label="Close welcome message">&times;</button>
+        </div>
+        <div class="welcome__content">
+            <section class="welcome__intro">
+                <p class="welcome__eyebrow">A note from the collector</p>
+                <h2 id="welcome-title">Welcome</h2>
+                <p class="welcome__message" id="welcome-message">Please Note: This is <strong>not</strong> (yet!) a full representation of my collection - this is getting periodic updates. Images used are not of high-quality and may contain watermarks, however this is something for me to change in the future.</p>
+            </section>
+            <aside class="welcome__disclaimer">
+                <p class="welcome__disclaimer-label">Independent collection</p>
+                <p>This site has no affiliation to Funko.</p>
+            </aside>
+        </div>
+        <div class="welcome__footer">
+            <button class="welcome__continue" type="button">Explore collection <span aria-hidden="true">&rarr;</span></button>
+        </div>
+    </dialog>
     <dialog class="details" aria-labelledby="details-title">
         <div class="details__header">
             <h2 id="details-title">Funko Details</h2>
@@ -102,11 +122,11 @@
             </div>
             <div>
                 <dt>Set</dt>
-                <dd data-detail="set">N/A</dd>
+                <dd><button class="details__filter" type="button" data-detail="set" data-detail-filter="set">N/A</button></dd>
             </div>
             <div>
                 <dt>Type</dt>
-                <dd data-detail="type">N/A</dd>
+                <dd><button class="details__filter" type="button" data-detail="type" data-detail-filter="type">N/A</button></dd>
             </div>
         </dl>
     </dialog>
